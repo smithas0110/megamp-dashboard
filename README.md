@@ -15,6 +15,7 @@ An enterprise-grade, frontend-only **Battery Warranty Claims Dashboard** built f
   - `Inspection` → **Approve** (`Approved`) or **Reject** (`Rejected`) with a mandatory confirmation modal
   - `Approved` & `Rejected` are terminal and locked against further edits
 - **Persistence & Reset:** Saves updates to `localStorage` (`megamp_warranty_claims_v1`), gracefully recovers from invalid/unavailable storage, and provides a **Reset Demo Data** action.
+- **Light / Dark Theme Toggle:** Switches cleanly between light and dark industrial surfaces, persisted in `localStorage` (`megamp_theme_v1`).
 - **Responsive Industrial UI:** Navy (`#0B1F3A`) and orange (`#F97316`) operational theme designed for desktop, tablet, and mobile viewports.
 - **Dual Compatibility:**
   1. **React + TypeScript + Vite SPA** (root `index.html`) for hosted Vercel deployment.
@@ -36,7 +37,8 @@ megamp-dashboard/
 │   ├── claims-core.js                # Shared 15 sample claims, workflow, counts & filter logic
 │   └── claims-core.d.ts              # TypeScript declarations for shared core
 ├── standalone/
-│   └── index.html                    # Direct browser-openable standalone dashboard
+│   ├── index.html                    # Direct browser-openable standalone dashboard
+│   └── styles.css                    # Extracted standalone stylesheet (light & dark themes)
 ├── src/
 │   ├── App.tsx
 │   ├── main.tsx
@@ -44,7 +46,9 @@ megamp-dashboard/
 │   ├── types/claim.ts
 │   ├── data/claims.ts
 │   ├── services/claimStorage.ts
-│   ├── hooks/useClaims.ts
+│   ├── hooks/
+│   │   ├── useClaims.ts
+│   │   └── useTheme.ts
 │   ├── utils/
 │   │   ├── claimWorkflow.ts
 │   │   └── claimWorkflow.test.ts     # Vitest unit tests

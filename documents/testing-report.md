@@ -6,10 +6,10 @@
 | :--- | :--- | :--- | :--- |
 | TypeScript Type Check | `npm run typecheck` (`tsc --noEmit`) | **PASS** (0 errors) | Run after final code edit |
 | Unit Tests (Vitest) | `npm test` (`vitest run`) | **PASS** (10/10 tests, 1 file) | Run after final code edit |
-| Production Build | `npm run build` (`tsc --noEmit && vite build`) | **PASS** (`dist/` built in 3.55s; `index.html` 0.47 kB, CSS 22.41 kB, JS 183.69 kB) | Run after final code edit |
+| Production Build | `npm run build` (`tsc --noEmit && vite build`) | **PASS** (`dist/` built in 4.77s; `index.html` 0.51 kB, CSS 27.98 kB, JS 189.90 kB) | Run after final code edit |
 | Proposal PDF Verification | Page count & visual inspection (`documents/proposal.pdf`) | **PASS** (1 page, 127,392 bytes) | Verified after PDF generation |
-| Standalone Direct-Open HTML | Headless Microsoft Edge (`file:///.../standalone/index.html`) | **PASS** (rendered 15 claims, summary cards, table, actions) | Visual screenshot verification |
-| Live Browser E2E Verification | Browser automation on `http://localhost:4173/` (`vite preview`) | **PASS** (8/8 functional & responsive checks, 0 console errors) | Run before minor CSS padding/subtitle polish in `ClaimsTable.tsx` & `SummaryCards.tsx` |
+| Standalone Direct-Open HTML + External CSS | Headless Microsoft Edge (`file:///.../standalone/index.html` + `standalone/styles.css`) | **PASS** (rendered 15 claims, summary cards, table, actions, theme toggle) | Visual screenshot verification |
+| Live Browser E2E Verification | Browser automation on `http://localhost:4173/` (`vite preview`) | **PASS** (core workflow E2E + Light/Dark theme toggle, reload persistence, dark modal, `1280×800` Actions fit, 0 console errors) | Verified against final build |
 
 ## 2. Unit Test Coverage (`src/utils/claimWorkflow.test.ts`)
 All 10 Vitest tests executed and passed:
