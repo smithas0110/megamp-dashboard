@@ -162,7 +162,8 @@
 
         var core = window.__MEGAMP_CLAIMS_CORE__;
         var STORAGE_KEY = 'megamp_warranty_claims_v1';
-        var THEME_KEY = 'megamp_theme_v1';
+        var THEME_KEY = 'megamp_theme_v2';
+        var LEGACY_THEME_KEY = 'megamp_theme_v1';
 
         var state = {
           claims: [],
@@ -175,6 +176,7 @@
 
         function loadTheme() {
           try {
+            window.localStorage.removeItem(LEGACY_THEME_KEY);
             var saved = window.localStorage.getItem(THEME_KEY);
             if (saved === 'dark' || saved === 'light') {
               state.theme = saved;
@@ -197,11 +199,6 @@
             btn.textContent = isDark ? 'Light' : 'Dark';
             btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
             btn.setAttribute('aria-pressed', String(isDark));
-          }
-          try {
-            window.localStorage.setItem(THEME_KEY, state.theme);
-          } catch (e) {
-            // Ignore write errors
           }
         }
 
@@ -622,6 +619,11 @@
 
         document.getElementById('theme-toggle-btn').addEventListener('click', function () {
           state.theme = state.theme === 'light' ? 'dark' : 'light';
+          try {
+            window.localStorage.setItem(THEME_KEY, state.theme);
+          } catch (e) {
+            // Ignore write errors
+          }
           applyTheme();
         });
 
