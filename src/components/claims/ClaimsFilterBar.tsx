@@ -28,7 +28,7 @@ export function ClaimsFilterBar({
   const hasActiveFilters = searchQuery.trim().length > 0 || statusFilter !== 'All';
 
   return (
-    <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-4 sm:px-6">
+    <div className="flex flex-col gap-3 border-b border-slate-200 bg-slate-50/70 px-4 py-4 dark:border-slate-800 dark:bg-slate-900/60 sm:px-6">
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="relative w-full lg:max-w-md">
           <Search
@@ -41,14 +41,14 @@ export function ClaimsFilterBar({
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search by Claim No. (WC-1001) or Serial No..."
             aria-label="Search claims by claim number or battery serial number"
-            className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-700/20"
+            className="w-full rounded-lg border border-slate-300 bg-white py-2 pl-9 pr-9 text-sm text-slate-900 placeholder:text-slate-400 focus:border-navy-700 focus:outline-none focus:ring-2 focus:ring-navy-700/20 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:placeholder:text-slate-500 dark:focus:border-megamp-orange dark:focus:ring-megamp-orange/20"
           />
           {searchQuery.length > 0 && (
             <button
               type="button"
               onClick={onClearSearch}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-700 dark:hover:text-slate-200"
             >
               <X className="h-4 w-4" />
             </button>
@@ -56,7 +56,7 @@ export function ClaimsFilterBar({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
+          <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-500 dark:text-slate-400">
             <Filter className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Status:</span>
           </div>
@@ -71,8 +71,8 @@ export function ClaimsFilterBar({
                   aria-pressed={isSelected}
                   className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                     isSelected
-                      ? 'bg-navy-900 text-white shadow-xs'
-                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
+                      ? 'bg-navy-900 text-white shadow-xs dark:bg-megamp-orange'
+                      : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700'
                   }`}
                 >
                   {option}
@@ -83,14 +83,14 @@ export function ClaimsFilterBar({
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
         <span>
-          Showing <strong className="font-semibold text-slate-800">{filteredCount}</strong> of{' '}
-          <strong className="font-semibold text-slate-800">{totalCount}</strong> claims
+          Showing <strong className="font-semibold text-slate-800 dark:text-slate-200">{filteredCount}</strong> of{' '}
+          <strong className="font-semibold text-slate-800 dark:text-slate-200">{totalCount}</strong> claims
           {statusFilter !== 'All' && (
             <>
               {' '}
-              in <strong className="font-semibold text-navy-900">{statusFilter}</strong>
+              in <strong className="font-semibold text-navy-900 dark:text-white">{statusFilter}</strong>
             </>
           )}
         </span>
