@@ -1,0 +1,28 @@
+Megamp – Battery Warranty Claims Dashboard
+Implementation Notes & Assumptions
+=========================================
+
+1. AI Tools Used
+----------------
+- This project was implemented with assistance from an AI coding assistant (Antigravity / Gemini) for scaffolding, TypeScript/React component implementation, standalone HTML parity, unit test authoring, and documentation drafting.
+- All requirements, code structure, tests, builds, and browser behaviors were reviewed and verified locally.
+
+2. Important Assumptions
+------------------------
+- No PRD PDF file was present inside the initialized repository; implementation followed the full PRD specification provided in the project assignment prompt and product/company context from https://megamp.in/ (battery models such as MV12100TT, MV12150TT, MS12150TT, MVAT100, and service regions across Karnataka & Tamil Nadu).
+- To keep Vite's production build clean (`dist/index.html` must come from Vite's root `index.html` rather than being overwritten by `public/index.html`), the standalone directly-openable HTML version is placed at `standalone/index.html`, and both versions share a single source of truth in `shared/claims-core.js`.
+- Date formatting uses ISO `YYYY-MM-DD` strings (matching the PRD sample `"2026-11-28"`).
+
+3. Limitations of the Current Implementation
+--------------------------------------------
+- Frontend-only demonstration: There is no backend server, database, or user authentication.
+- `localStorage` persistence is local to a single browser profile and is not shared across users or devices.
+- Search and filtering operate in-memory over the 15 sample claims (suitable for demo scale, whereas production would require server-side pagination).
+- No claim creation form or audit remarks input is included because the PRD restricts scope to viewing, filtering, and transitioning the 15 sample claims through `New -> Inspection -> Approved / Rejected`.
+
+4. What Would Be Added With More Time
+-------------------------------------
+- Integration with the proposed Azure App Service + PostgreSQL REST API and Microsoft Entra ID authentication.
+- Inspection remarks capture and immutable `ClaimStatusHistory` timeline inside the Claim Details modal.
+- CSV export of filtered claims and keyboard shortcuts for rapid operations triage.
+- End-to-end Playwright test suite in CI alongside the existing Vitest unit tests.
