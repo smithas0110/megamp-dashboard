@@ -15,7 +15,7 @@ function readStoredTheme(): ThemeMode {
   } catch {
     // Ignore storage access failures
   }
-  return 'light';
+  return 'dark';
 }
 
 export function useTheme() {
